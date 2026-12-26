@@ -1,3 +1,100 @@
 {
-  "functions": { "api/quote.js": { "maxDuration": 60 } }
+  "functions": {
+    "api/quote.js": {
+      "maxDuration": 60
+    }
+  },
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "simpe-junk-removal.vercel.app"
+        }
+      ],
+      "destination": "https://thesimplejunkremoval.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/demo",
+      "destination": "/demo.html",
+      "permanent": true
+    },
+    {
+      "source": "/furniture-appliance-removal",
+      "destination": "/furniture-appliance-removal.html",
+      "permanent": true
+    },
+    {
+      "source": "/garage-cleanouts",
+      "destination": "/garage-cleanouts.html",
+      "permanent": true
+    },
+    {
+      "source": "/hot-tub-removal",
+      "destination": "/hot-tub-removal.html",
+      "permanent": true
+    },
+    {
+      "source": "/trucks",
+      "destination": "/trucks.html",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/coeur-dalene-junk-removal",
+      "destination": "/coeur-dalene-junk-removal.html",
+      "permanent": true
+    },
+    {
+      "source": "/post-falls-junk-removal",
+      "destination": "/post-falls-junk-removal.html",
+      "permanent": true
+    },
+    {
+      "source": "/hayden-junk-removal",
+      "destination": "/hayden-junk-removal.html",
+      "permanent": true
+    },
+    {
+      "source": "/rathdrum-junk-removal",
+      "destination": "/rathdrum-junk-removal.html",
+      "permanent": true
+    },
+    {
+      "source": "/spokane-junk-removal",
+      "destination": "/spokane-junk-removal.html",
+      "permanent": true
+    },
+    {
+      "source": "/spokane-valley-junk-removal",
+      "destination": "/spokane-valley-junk-removal.html",
+      "permanent": true
+    },
+    {
+      "source": "/liberty-lake-junk-removal",
+      "destination": "/liberty-lake-junk-removal.html",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy.html",
+      "permanent": true
+    }
+  ]
 }
