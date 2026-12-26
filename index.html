@@ -230,6 +230,23 @@ footer{background:var(--k);color:#b9c2b8;border-top:1px solid #2c332c;font-size:
 @media(max-width:374px){.copy .acts{flex-wrap:wrap}.copy .btn{flex:1 1 100%}.mbar .btn{font-size:17px}}
 @media(min-width:375px) and (max-width:389px){.copy .btn{padding:0 11px;font-size:18px}}
 
+/* phones only */
+@media(max-width:600px){
+html{scroll-padding-top:68px}
+.top .wrap{height:54px;gap:6px}.logo img{width:78px}.tel{font-size:18px;gap:6px}.menu{width:44px;height:44px;margin-right:-10px}
+.pad{padding-block:52px}h2{font-size:clamp(34px,9.700vw,40px)}.otext h2,.faq h2{font-size:clamp(34px,9.700vw,40px)}.promise h2{font-size:clamp(36px,10.500vw,44px)}
+.services h2 em,.quote h2 em{display:block}
+.copy{padding-top:24px}h1{font-size:clamp(44px,14vw,66px);line-height:.92}.lead{font-size:17px;margin:12px 0}.rating{margin-bottom:16px;gap:8px;font-size:16px}.rating b{font-size:18px}.rating .stars{width:82px}
+.copy .btn{min-height:52px}.hero picture{aspect-ratio:1.12;margin-top:-26px}
+.facts{grid-template-columns:1fr 1fr;gap:20px 14px;padding-top:88px}.facts li{align-items:flex-start;gap:10px;font-size:14px}.facts b{font-size:16px;line-height:1.25;margin-bottom:2px}.facts .ic{font-size:21px}
+.split-h{gap:12px;margin-bottom:24px}.split-h p,.ptext p,.otext p,.pro p,.clear p,.qtext p{font-size:17px}.ptext p,.otext p,.pro p,.clear p{margin-top:14px}.tile.big{height:280px}
+.how ol{gap:22px;margin-top:28px}.how li{padding-top:16px}.how li:before{font-size:60px}.how h3{font-size:26px;margin-bottom:4px}
+.promise .wrap{padding-block:48px}.promise ul{margin-top:28px;gap:22px}
+.rhead{margin-bottom:24px}.rgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-18px;padding-inline:18px;scroll-padding-inline:18px;scrollbar-width:none}.rgrid::-webkit-scrollbar{display:none}
+.rgrid figure{flex:0 0 86%;scroll-snap-align:start;padding:24px}.rgrid blockquote{font-size:16.500px}.rgrid figure:first-child blockquote{font-size:25px}
+.quote .huge{font-size:clamp(44px,13vw,54px);margin-bottom:18px}.card{padding:22px 18px}
+.mbar{transition:transform .25s ease-out,visibility .25s}.mbar .btn{min-height:50px}.mbar.away{transform:translateY(110%);visibility:hidden}
+}
 </style>
 <script src="tracking.js"></script>
 </head>
@@ -470,4 +487,7 @@ footer{background:var(--k);color:#b9c2b8;border-top:1px solid #2c332c;font-size:
 })();
 </script>
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6a21b7b19372a70f7d87ccb6" data-source="WEB_USER"></script>
+<script>/* Phones: the bottom call bar appears once the buttons at the top have scrolled away. */
+(function(){var m=document.querySelector('.mbar'),a=document.querySelector('.copy .acts');if(!m||!a||!window.IntersectionObserver)return;
+m.classList.add('away');new IntersectionObserver(function(e){m.classList.toggle('away',e[0].isIntersecting)}).observe(a)})();</script>
 </body></html>
