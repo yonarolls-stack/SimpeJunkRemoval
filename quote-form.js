@@ -13,7 +13,7 @@
 
   // Ad click details travel with the lead, so a booked job can be matched to its ad later.
   var ad = {};
-  ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_campaign', 'utm_term'].forEach(function (k) {
+  ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_campaign', 'utm_term', 'utm_content', 'fbclid'].forEach(function (k) {
     if (params.get(k)) ad[k] = params.get(k).slice(0, 300);
   });
 
@@ -120,6 +120,7 @@
       // Counted only after the lead has really been delivered.
       var t = window.SJR_TRACKING;
       if (t.googleTagId && t.formLabel) gtag('event', 'conversion', { send_to: t.googleTagId + '/' + t.formLabel, transaction_id: data.id });
+      if (window.fbq) fbq('track', 'Lead', {}, { eventID: data.id });
     } catch (err) {
       fail("Your request didn't go through. Please call or text us at 509-251-6096, or try sending it again.");
     } finally {

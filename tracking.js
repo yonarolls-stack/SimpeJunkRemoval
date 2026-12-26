@@ -3,7 +3,8 @@
 window.SJR_TRACKING = {
   googleTagId: '',   // Google tag ID,                looks like  AW-1234567890
   formLabel:   '',   // "Quote form" label,           looks like  AbC-D_efG-h12
-  callLabel:   ''    // "Calls from website" label,   looks like  XyZ-1_abC-d34
+  callLabel:   '',   // "Calls from website" label,   looks like  XyZ-1_abC-d34
+  metaPixelId: ''    // Facebook/Instagram pixel ID,  looks like  123456789012345
 };
 (function (t) {
   window.dataLayer = window.dataLayer || [];
@@ -18,3 +19,13 @@ window.SJR_TRACKING = {
   // Shows ad visitors a Google forwarding number, so calls from ads are counted.
   if (t.callLabel) gtag('config', t.googleTagId + '/' + t.callLabel, { phone_conversion_number: '509-251-6096' });
 })(window.SJR_TRACKING);
+// Facebook and Instagram ads. Stays off until metaPixelId is filled in above.
+(function (id) {
+  if (!/^\d{10,20}$/.test(id)) return;
+  var n = window.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+  window._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+  var s = document.createElement('script');
+  s.async = true; s.src = 'https://connect.facebook.net/en_US/fbevents.js';
+  document.head.appendChild(s);
+  fbq('init', id); fbq('track', 'PageView');
+})(window.SJR_TRACKING.metaPixelId);
