@@ -1,0 +1,3 @@
+{
+  "functions": { "api/quote.js": { "maxDuration": 60 } }
+}
