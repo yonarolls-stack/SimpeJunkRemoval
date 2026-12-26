@@ -6,6 +6,17 @@
   },
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "simpe-junk-removal.vercel.app"
+        }
+      ],
+      "destination": "https://thesimplejunkremoval.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
