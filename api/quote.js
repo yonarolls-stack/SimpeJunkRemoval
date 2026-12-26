@@ -8,7 +8,7 @@ const JOBS = {
   hottub: 'Hot tub', shed: 'Shed, deck or small structure', debris: 'Construction debris',
 };
 const AD_KEYS = ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_campaign', 'utm_term'];
-const TOWNS = new Set(["Coeur d'Alene", 'Post Falls', 'Hayden', 'Rathdrum']);
+const TOWNS = new Set(["Coeur d'Alene", 'Post Falls', 'Hayden', 'Rathdrum', 'Dalton Gardens', 'Spokane', 'Spokane Valley', 'Liberty Lake']);
 const GHL_TAG = 'website quote'; // The alert workflow in GoHighLevel starts on this tag.
 const MAX_PHOTOS = 4;
 const MAX_TOTAL = 3400000;
