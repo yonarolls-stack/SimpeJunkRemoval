@@ -19,6 +19,16 @@ window.SJR_TRACKING = {
   // Shows ad visitors a Google forwarding number, so calls from ads are counted.
   if (t.callLabel) gtag('config', t.googleTagId + '/' + t.callLabel, { phone_conversion_number: '509-251-6096' });
 })(window.SJR_TRACKING);
+// Google only swaps the number where it is written out. This gives buttons like "Call now" the same
+// forwarding number, so those calls are counted too. Text (sms) links always keep the real number.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+  if (!a) return;
+  var swapped = Array.from(document.querySelectorAll('a[href^="tel:"]')).find(function (x) {
+    return x.getAttribute('href').replace(/\D/g, '').slice(-10) !== '5092516096';
+  });
+  if (swapped) a.href = swapped.href;
+}, true);
 // Facebook and Instagram ads. Stays off until metaPixelId is filled in above.
 (function (id) {
   if (!/^\d{10,20}$/.test(id)) return;
