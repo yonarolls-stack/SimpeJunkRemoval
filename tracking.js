@@ -1,9 +1,9 @@
 // Google Ads tracking for every page. Paste the values from Google Ads between the quotes.
 // An empty slot means that piece stays off.
 window.SJR_TRACKING = {
-  googleTagId: '',   // Google tag ID,                looks like  AW-1234567890
-  formLabel:   '',   // "Quote form" label,           looks like  AbC-D_efG-h12
-  callLabel:   '',   // "Calls from website" label,   looks like  XyZ-1_abC-d34
+  googleTagId: 'AW-16865062891',   // Google tag ID,                looks like  AW-1234567890
+  formLabel:   'SAFYCNCr7e0bEOvf8ek-',   // "Quote form" label,           looks like  AbC-D_efG-h12
+  callLabel:   'oXGXCNb8v9UdEOvf8ek-',   // "Calls from website" label,   looks like  XyZ-1_abC-d34
   metaPixelId: ''    // Facebook/Instagram pixel ID,  looks like  123456789012345
 };
 (function (t) {
