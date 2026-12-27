@@ -58,6 +58,9 @@ module.exports = async (req, res) => {
   const ad = b.ad && typeof b.ad === 'object' ? b.ad : {};
   const adLines = AD_KEYS.filter((k) => ad[k]).map((k) => `${k}: ${line(ad[k], 300)}`);
 
+  const paidBy = ad.gclid || ad.gbraid || ad.wbraid ? 'Google ad' : ad.fbclid ? 'Facebook or Instagram' : line(ad.utm_source, 60);
+  const source = [paidBy || 'Website', line(ad.utm_campaign, 80), line(ad.utm_content, 80)].filter(Boolean).join(', ');
+
   const summary = (photoLines) => [
     'NEW QUOTE REQUEST. Call or text them now.', '',
     `Name: ${name}`, `Phone: ${phone}`, `Town: ${town}`, `Job: ${job}`, ...photoLines, '',
@@ -65,7 +68,7 @@ module.exports = async (req, res) => {
     adLines.length ? `From an ad:\n${adLines.join('\n')}` : 'No ad details on this one.',
   ].join('\n');
 
-  const lead = { name, digits, town, job, summary, attachments };
+  const lead = { name, digits, town, job, details, source, summary, attachments };
   // The same request sent twice gets the same id, so Google counts it once.
   const id = createHash('sha256').update(JSON.stringify([summary([]), attachments])).digest('hex').slice(0, 32);
 
@@ -101,9 +104,9 @@ async function ghl(token, method, path, body, ms) {
   try { return JSON.parse(raw); } catch { return {}; }
 }
 
-// Saves the contact, uploads the photos, adds a note, then adds the tag that starts the owners' alert.
-// The tag goes last, so the note and photos are there when the alert arrives.
-async function sendToGhl({ name, digits, town, job, summary, attachments }, token, locationId) {
+// Saves the contact, uploads the photos, fills the Quote boxes, adds a note, then adds the tag that starts the owners' alert.
+// The tag goes last, so the boxes and note are filled in when the alert reads them.
+async function sendToGhl({ name, digits, town, job, details, source, summary, attachments }, token, locationId) {
   const saved = await ghl(token, 'POST', '/contacts/upsert', {
     locationId, name, phone: `+1${digits}`, source: 'Website quote form',
     ...(TOWNS.has(town) ? { city: town } : {}),
@@ -129,9 +132,18 @@ async function sendToGhl({ name, digits, town, job, summary, attachments }, toke
   }));
   if (!photoLines.length) photoLines.push('Photos: none');
 
-  // Name, phone and town are already saved, so still alert the owners if the note fails.
+  // The Quote boxes on the contact. Every box is sent each time, so a repeat customer never shows old answers.
+  // The boxes and the note don't depend on each other. Name, phone and town are already saved,
+  // so still alert the owners if either one fails.
+  const customFields = Object.entries({
+    quote_job: job, quote_town: town, quote_note: details || 'None',
+    quote_photos: photoLines.map((l) => l.replace(/^Photos?( \d)?: /, '').replace(/^none$/, 'None')).join('\n'), quote_source: source,
+  }).map(([key, fieldValue]) => ({ key, fieldValue }));
+  const boxes = ghl(token, 'PUT', contact, { customFields }, 6000).catch((e) => console.error(e.message));
+
   try { await ghl(token, 'POST', `${contact}/notes`, { title: `Quote request: ${job}`, body: summary(photoLines) }, 6000); }
   catch (e) { console.error(e.message); }
+  await boxes;
 
   // A repeat customer already has the tag, and adding it again would not start the alert.
   if (saved.new !== true) {
