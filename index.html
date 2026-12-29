@@ -250,6 +250,7 @@ html{scroll-padding-top:68px}
 /* small tablets: keep the price table inside the page */
 @media(min-width:521px) and (max-width:700px){.rates th{white-space:normal;padding-left:14px}.truck{width:120px}.rates td b{font-size:38px}}
 .promise .vow{margin:16px 0 0;max-width:60ch;font-size:20px;line-height:1.5;color:inherit;text-wrap:pretty}
+@media(max-width:600px){body.no-chat:not(.chat-used) chat-widget{display:none}}
 </style>
 <script src="tracking.js"></script>
 </head>
@@ -493,5 +494,8 @@ html{scroll-padding-top:68px}
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6a21b7b19372a70f7d87ccb6" data-source="WEB_USER"></script>
 <script>/* Phones: the bottom call bar appears once the buttons at the top have scrolled away. */
 (function(){var m=document.querySelector('.mbar'),a=document.querySelector('.copy .acts');if(!m||!a||!window.IntersectionObserver)return;
-m.classList.add('away');new IntersectionObserver(function(e){m.classList.toggle('away',e[0].isIntersecting)}).observe(a)})();</script>
+var b=document.body;function hide(x){m.classList.toggle('away',x);b.classList.toggle('no-chat',x)}
+hide(true);new IntersectionObserver(function(e){hide(e[0].isIntersecting)}).observe(a);
+/* The chat bubble waits with the bar, so it never covers the quote form at the top. Once opened, it stays. */
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('chat-widget'))b.classList.add('chat-used')},true)})();</script>
 </body></html>
